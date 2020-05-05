@@ -1,56 +1,48 @@
-# DataTypesTableSeeder
+Este seeder nos permite crear el bread desde el cГіdigo. 
 
-Este seeder nos permite crear el bread. 
+# Estructura DataType
 
-# DataTypeTableSeeder
+## Comando  para crear un Seeder en Modulo.
 
-## Create a Page
-
-In your sidebar, click the `+` that appears next to the word **Workspace** on hover. A new page will appear. Give it a title and start typing like you would in any other document.
-
-## Headings
-
-You can add headings and subheadings in one of two ways:
-
-- Type `/heading` or `/h1`, `/h2`, or `/h3` to choose the heading size you want.
-- Use Markdown shortcuts, like `#`, `##`, and `###`.
-    - Create inline code by wrapping text with ``` (or with the shortcut `cmd/ctrl + e`).
-
-## Toggle Lists
-
-- Toggle lists streamline your content. Click the arrow to open.
-    - Click the arrow again to hide this content.
-    - Create a toggle by typing `/toggle` and pressing `enter`.
-    - You can add anything to toggles, including images and embeds.
-
-## Callout Blocks
-
-Create a callout block like this by typing `/call` and pressing `enter`.
-Helpful for adding inline instructions, warnings, disclaimers, and tips.
-Change the emoji icon by clicking on it.
-
-## Code Blocks
-
-You can add code notation to any Notion page:
-
-- Type `/code` and press `enter`.
-- Choose the language from the dropdown in the bottom right corner.
-- Here's an example:
-
-```html
-Hover over this block to see the <b>Copy to Clipboard</b> option!
+```bash
+вћњ  cmsweb4 git:(master) вњ— php artisan module:make-seed DataTypesTable Webstreaming
 ```
 
-- Your teammates can select any code to comment on it.
+## Bread в†’ tabla : hs_chats
 
-## Organizing Pages
+```php
+class DataTypesTableSeeder extends Seeder
+{
+  
+    public function run()
+    {
+        $dataType = $this->dataType('slug', 'hs_chats');/** el slug debe ser igual al nombre de la tabla*/
+        if (!$dataType->exists) {
+            $dataType->fill([
+                'name'                  => 'hs_chats',   /** Nombre de la tabla*/
+	              'display_name_singular' => 'Chat',       /** Nombre Singular*/
+                'display_name_plural'   => 'Chats',      /** Nombre Plural*/
+                'icon'                  => 'fa fa-weixin',   /** Icon para bread*/
+                'model_name'            => 'Modules\\Webstreaming\\Entities\\Chat',  /** Direccion donde se encuentra su Modelo*/
+                'policy_name'           => null,
+                'controller'            => 'Modules\\Webstreaming\\Http\\Controllers\\ChatsController',/** Direccion donde se encuentra su Controlador*/
+                'generate_permissions'  => 1, /** default 1*/
+                'description'           => null,
+                'server_side'           => 1,
+                'details'               => [  /** los datos como se muestra en el browser o Tabla O grid etc.*/
+                    'order_column'         => 'id', /** ordenar la columna por id*/
+                    'order_display_column' => 'id',
+                    'order_direction'      => 'asc',
+                    'default_search_key'   => 'id',
+                    'scope'                => null
+                ]
+            ])->save();
+     }
+}*/
+```
 
-Instead of using folders, Notion lets you nest pages inside pages.
+## Este es el resultado una vez procesado el seeder.
 
-- Type `/page` and press `enter` to create a sub-page inside a page. Like this:
+ 
 
-[Example sub-page](DataTypesTableSeeder/Example%20sub%20page.md)
-
-# Advanced Techniques
-
-Check out this [Notion Editor 101](https://www.notion.so/notion/Notion-editor-101-create-and-edit-68c7c67047494fdb87d50185429df93e) guide for more advanced tips and how-to's.
+![DataTypesTableSeeder/DeepinScreenshot_Seleccionar_rea_20200505150642.png](DataTypesTableSeeder/DeepinScreenshot_Seleccionar_rea_20200505150642.png)
